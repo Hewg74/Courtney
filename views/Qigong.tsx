@@ -51,7 +51,7 @@ export const Qigong: React.FC = () => {
                         </p>
                         <dl className="text-sm text-sand-700 space-y-3 pt-6 border-t border-sand-200/50 relative z-10">
                             <div className="flex gap-4"><dt className="font-medium text-sand-900 shrink-0 w-14">When</dt><dd className="text-right ml-auto text-sand-600">Every Tuesday, 7:30–8:30 PM</dd></div>
-                            <div className="flex gap-4"><dt className="font-medium text-sand-900 shrink-0 w-14">Where</dt><dd className="text-right ml-auto"><a href="https://www.fuzionfit.com/contact" target="_blank" rel="noopener noreferrer" className="text-sage-600 underline decoration-sage-200 underline-offset-4 hover:decoration-sage-400 hover:text-sage-800 transition-colors">FuzionFit Maui</a></dd></div>
+                            <div className="flex gap-4"><dt className="font-medium text-sand-900 shrink-0 w-14">Where</dt><dd className="text-right ml-auto"><a href="https://fuzion.fit/schedule" target="_blank" rel="noopener noreferrer" className="text-sage-600 underline decoration-sage-200 underline-offset-4 hover:decoration-sage-400 hover:text-sage-800 transition-colors">FuzionFit Maui</a></dd></div>
                             <div className="flex gap-4"><dt className="font-medium text-sand-900 shrink-0 w-14">Rate</dt><dd className="text-right ml-auto text-sand-600">$25 drop-in or included in gym membership</dd></div>
                         </dl>
                     </div>

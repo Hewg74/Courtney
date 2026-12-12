@@ -1,4 +1,5 @@
-export type ViewState = 'home' | 'work-with-me' | 'qigong' | 'about' | 'contact' | 'testimonials' | 'book';
+export const VIEWS = ['home', 'work-with-me', 'qigong', 'about', 'contact', 'testimonials', 'book'] as const;
+export type ViewState = typeof VIEWS[number];
 
 export interface Testimonial {
   id: string;

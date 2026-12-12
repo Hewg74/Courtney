@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ViewState } from './types';
+import { VIEWS, type ViewState } from './types';
 import { Navigation } from './components/Navigation';
 import { Footer } from './components/Footer';
 import { Home } from './views/Home';
@@ -11,15 +11,13 @@ import { Testimonials } from './views/Testimonials';
 import { Book } from './views/Book';
 import { StickyCTA } from './components/StickyCTA';
 
-const VALID_VIEWS: ViewState[] = ['home', 'work-with-me', 'qigong', 'about', 'contact', 'testimonials', 'book'];
-
 const pathToView = (path: string): ViewState => {
-  const clean = path.replace(/^\//, '') || 'home';
-  return VALID_VIEWS.includes(clean as ViewState) ? (clean as ViewState) : 'home';
+  const clean = path.replace(/^\//, '').replace(/\/(?:index\.html)?$/, '');
+  return VIEWS.find(view => view === clean) ?? 'home';
 };
 
 const viewToPath = (view: ViewState): string => {
-  return view === 'home' ? '/' : `/${view}`;
+  return view === 'home' ? '/' : `/${view}/`;
 };
 
 const App: React.FC = () => {
@@ -27,9 +25,9 @@ const App: React.FC = () => {
 
   // Sync URL when view changes
   useEffect(() => {
-    const path = viewToPath(currentView);
-    if (window.location.pathname !== path) {
-      window.history.pushState({ view: currentView }, '', path);
+    // Leave incoming links (including their query and hash) intact on load and Back.
+    if (pathToView(window.location.pathname) !== currentView) {
+      window.history.pushState({ view: currentView }, '', viewToPath(currentView));
     }
     window.scrollTo(0, 0);
   }, [currentView]);
